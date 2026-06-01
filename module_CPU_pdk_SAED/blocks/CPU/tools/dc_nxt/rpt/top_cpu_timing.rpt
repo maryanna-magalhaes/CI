@@ -1,0 +1,34 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top_cpu
+Version: W-2024.09-SP5-4
+Date   : Tue May 26 18:13:30 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: ss0p75v125c   Library: saed32lvt_ss0p75v125c
+Wire Load Model Mode: Inactive.
+
+  Startpoint: cu/state_reg[0]
+              (rising edge-triggered flip-flop)
+  Endpoint: cpu_rdy (output port)
+  Path Group: (none)
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  cu/state_reg[0]/CLK (DFFARX1_HVT)        0.00       0.00 r
+  cu/state_reg[0]/Q (DFFARX1_HVT)          2.32       2.32 r
+  U931/Y (AND2X1_HVT)                      1.23 *     3.56 r
+  cpu_rdy (out)                            0.00 *     3.56 r
+  data arrival time                                   3.56
+  -----------------------------------------------------------
+  (Path is unconstrained)
+
+
+1

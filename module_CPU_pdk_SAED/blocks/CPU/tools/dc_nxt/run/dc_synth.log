@@ -1,0 +1,751 @@
+Starting shell in Topographical mode...
+Current time:       Tue May 26 18:09:48 2026
+Hostname:           cadmicro-el8-07.inf.ufrgs.br
+CPU Model:          QEMU Virtual CPU version 2.5+
+CPU Details:        Cores = 64 : Sockets = 2 : Cache Size = 16384 KB : Freq = 2.60 GHz
+OS:                 Linux 4.18.0-553.87.1.el8_10.x86_64
+RAM:                188 GB (Free  71 GB)
+Swap:                 3 GB (Free   0 GB)
+Work Filesystem:    /home mounted to 192.168.110.32:/str-01-vdisks/userdata/home-inf-el8
+Tmp Filesystem:     / mounted to /dev/sda3
+Work Disk:          8126 GB (Free 417 GB)
+Tmp Disk:            27 GB (Free   3 GB)
+
+CPU Load: 2%, Ram Free: 71 GB, Swap Free: 0 GB, Work Disk Free: 417 GB, Tmp Disk Free: 3 GB
+# ==============================================================================
+# Script Principal de Síntese - Synopsys Design Compiler (DC_NXT)
+# Executado a partir de: tools/dc_nxt/run/
+# (Versão Standard - Sem inserção de DFT)
+# ==============================================================================
+################################################################################
+## 1. Setup do Ambiente e Definição de Variáveis
+################################################################################
+puts "--- \[DC_NXT\] 1. Inicializando Ambiente ---"
+--- [DC_NXT] 1. Inicializando Ambiente ---
+set DESIGN_NAME     "top_cpu"
+top_cpu
+# Caminhos Relativos ao diretório /run
+set _REPORTS_PATH   "../rpt"
+../rpt
+set _OUTPUTS_PATH   "../outputs"
+../outputs
+set CONSTRAINTS_DIR "../../../constraints"
+../../../constraints
+set RTL_FILELIST    "../../../verif/filelist_rtl.f"
+../../../verif/filelist_rtl.f
+# Cria a estrutura de diretórios para os artefatos de saída (caso alguma não exista)
+foreach dir [list $_REPORTS_PATH $_OUTPUTS_PATH] {
+    if {![file exists $dir]} { file mkdir $dir }
+}
+source ../scripts/setup.tcl
+RM: Creating NDM design library ...
+Information: Loading technology file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/tech/saed32nm_1p9m.tf' (FILE-007)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_lvt|saed32_lvt_std', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_lvt|saed32_lvt_lsup', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_lvt|saed32_lvt_lsdn', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_lvt|saed32_lvt_pg', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_hvt|saed32_hvt_std', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_hvt|saed32_hvt_lsup', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_hvt|saed32_hvt_lsdn', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Warning: Technology used to create frame-view and current technology have inconsistency: Fat table contents are different. (FRAM-054)
+Warning: Technology 'saed32nm_1p9m_mw.tf' used for frame-view creation in library 'saed32_hvt|saed32_hvt_pg', is inconsistent with the current technology 'saed32nm_1p9m.tf' of library 'TOP.dlib'. Please run derive_design_level_via_regions to generate up-do-date via region in the design library. (NDM-102)
+Saving library 'TOP.dlib'
+Information: Using the 'create_lib' command has enabled NDM mode for the current Design Compiler NXT session. (DCT-294)
+
+==================================================================
+
+Library Settings:
+search_path:              . /tools/synopsys/designcompiler/W-2024.09-SP5-4/libraries/syn /tools/synopsys/designcompiler/W-2024.09-SP5-4/dw/syn_ver /tools/synopsys/designcompiler/W-2024.09-SP5-4/dw/sim_ver ../../../../../ref/DBs ../../../../../ref/CLIBs ../../../../../ref/tech
+link_library:             * saed32lvt_ss0p75v125c.db saed32hvt_ss0p75v125c.db
+target_library:           saed32lvt_ss0p75v125c.db saed32hvt_ss0p75v125c.db
+physical libraries:       saed32_lvt.ndm saed32_hvt.ndm
+physical design library:  TOP.dlib
+
+==================================================================
+set_svf ${_OUTPUTS_PATH}/${DESIGN_NAME}.svf
+1
+puts "Pressione ENTER para prosseguir com o source ou CTRL+C para cancelar..."
+Pressione ENTER para prosseguir com o source ou CTRL+C para cancelar...
+# Pausa a execução aguardando sua interação
+gets stdin
+################################################################################
+## 3. Leitura e Elaboração do RTL
+################################################################################
+puts "--- \[DC_NXT\] 3. Lendo e Elaborando RTL ---"
+--- [DC_NXT] 3. Lendo e Elaborando RTL ---
+if {![analyze -format sverilog -vcs "-f ${RTL_FILELIST}"]} {
+    puts "ERRO: Falha na análise do RTL."
+    exit 1
+}
+Running PRESTO HDLC
+Compiling source file ../../../rtl/Memory.sv
+Compiling source file ../../../rtl/CPU.sv
+Compiling source file ../../../rtl/top_cpu.sv
+Warning:  ../../../rtl/top_cpu.sv:90: the undeclared symbol 'zero' assumed to have the default net type, which is 'wire'. (VER-936)
+Warning:  ../../../rtl/top_cpu.sv:91: the undeclared symbol 'error' assumed to have the default net type, which is 'wire'. (VER-936)
+Presto compilation completed successfully.
+Loading db file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32lvt_ss0p75v125c.db'
+Loading db file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32hvt_ss0p75v125c.db'
+elaborate $DESIGN_NAME
+Loading db file '/tools/synopsys/designcompiler/W-2024.09-SP5-4/libraries/syn/gtech.db'
+Loading db file '/tools/synopsys/designcompiler/W-2024.09-SP5-4/libraries/syn/standard.sldb'
+  Loading link library 'saed32lvt_ss0p75v125c'
+  Loading link library 'saed32hvt_ss0p75v125c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (top_cpu)
+Module: top_cpu, Ports: 52, Input: 33, Output: 19, Inout: 0
+Module: top_cpu, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module top_cpu report end. (ELAB-965)
+Elaborated 1 design.
+Current design is now 'top_cpu'.
+Information: Building the design 'mux4' instantiated from design 'top_cpu' with
+        the parameters "8". (HDL-193)
+Warning:  ../../../rtl/CPU.sv:22: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+        '../../../rtl/CPU.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     17     |    user/user     | always block at line 16 |
+===========================================================
+Presto compilation completed successfully. (mux4_WIDTH8)
+Module: mux4_WIDTH8, Ports: 42, Input: 34, Output: 8, Inout: 0
+Module: mux4_WIDTH8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module mux4_WIDTH8 report end. (ELAB-965)
+Information: Building the design 'reg_stage' instantiated from design 'top_cpu' with
+        the parameters "8". (HDL-193)
+
+Inferred memory devices in process in routine 'reg_stage_WIDTH8' in file
+         ../../../rtl/CPU.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|        q_reg        | Flip-flop |   8   |  Y  | N  | None  | Async | N  |  72  |
+==================================================================================
+Presto compilation completed successfully. (reg_stage_WIDTH8)
+Module: reg_stage_WIDTH8, Ports: 19, Input: 11, Output: 8, Inout: 0
+Module: reg_stage_WIDTH8, Registers: 8, Async set/reset: 8, Sync set/reset: 0
+Information: Module reg_stage_WIDTH8 report end. (ELAB-965)
+Information: Building the design 'reg_stage' instantiated from design 'top_cpu' with
+        the parameters "7". (HDL-193)
+
+Inferred memory devices in process in routine 'reg_stage_WIDTH7' in file
+         ../../../rtl/CPU.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|        q_reg        | Flip-flop |   7   |  Y  | N  | None  | Async | N  |  72  |
+==================================================================================
+Presto compilation completed successfully. (reg_stage_WIDTH7)
+Module: reg_stage_WIDTH7, Ports: 17, Input: 10, Output: 7, Inout: 0
+Module: reg_stage_WIDTH7, Registers: 7, Async set/reset: 7, Sync set/reset: 0
+Information: Module reg_stage_WIDTH7 report end. (ELAB-965)
+Information: Building the design 'alu' instantiated from design 'top_cpu' with
+        the parameters "8". (HDL-193)
+Warning:  ../../../rtl/CPU.sv:124: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block in file
+        '../../../rtl/CPU.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    111     |    auto/auto     | always block at line 105 |
+============================================================
+Presto compilation completed successfully. (alu_WIDTH8)
+Module: alu_WIDTH8, Ports: 38, Input: 20, Output: 18, Inout: 0
+Module: alu_WIDTH8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module alu_WIDTH8 report end. (ELAB-965)
+Information: Building the design 'control'. (HDL-193)
+Warning:  ../../../rtl/CPU.sv:310: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+        '../../../rtl/CPU.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    206     |    auto/auto     | always block at line 189 |
+|    228     |    auto/auto     | always block at line 189 |
+============================================================
+
+Inferred memory devices in process in routine 'control' in file
+         ../../../rtl/CPU.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|      state_reg      | Flip-flop |   2   |  Y  | N  | None  | Async | N  | 179  |
+==================================================================================
+Presto compilation completed successfully. (control)
+Module: control, Ports: 25, Input: 10, Output: 15, Inout: 0
+Module: control, Registers: 2, Async set/reset: 2, Sync set/reset: 0
+Information: Module control report end. (ELAB-965)
+Information: Building the design 'mux2' instantiated from design 'top_cpu' with
+        the parameters PARAM_ID = 1. (HDL-193)
+Warning:  ../../../rtl/CPU.sv:45: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block in file
+        '../../../rtl/CPU.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     42     |    user/user     | always block at line 41 |
+===========================================================
+Presto compilation completed successfully. (mux2_WIDTH16)
+Module: mux2_WIDTH16, Ports: 49, Input: 33, Output: 16, Inout: 0
+Module: mux2_WIDTH16, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module mux2_WIDTH16 report end. (ELAB-965)
+Information: Building the design 'reg_stage' instantiated from design 'top_cpu' with
+        the parameters PARAM_ID = 1. (HDL-193)
+
+Inferred memory devices in process in routine 'reg_stage_WIDTH16' in file
+         ../../../rtl/CPU.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|        q_reg        | Flip-flop |  16   |  Y  | N  | None  | Async | N  |  72  |
+==================================================================================
+Presto compilation completed successfully. (reg_stage_WIDTH16)
+Module: reg_stage_WIDTH16, Ports: 35, Input: 19, Output: 16, Inout: 0
+Module: reg_stage_WIDTH16, Registers: 16, Async set/reset: 16, Sync set/reset: 0
+Information: Module reg_stage_WIDTH16 report end. (ELAB-965)
+Information: Building the design 'reg_stage' instantiated from design 'top_cpu' with
+        the parameters "2". (HDL-193)
+
+Inferred memory devices in process in routine 'reg_stage_WIDTH2' in file
+         ../../../rtl/CPU.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|        q_reg        | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  72  |
+==================================================================================
+Presto compilation completed successfully. (reg_stage_WIDTH2)
+Module: reg_stage_WIDTH2, Ports: 7, Input: 5, Output: 2, Inout: 0
+Module: reg_stage_WIDTH2, Registers: 2, Async set/reset: 2, Sync set/reset: 0
+Information: Module reg_stage_WIDTH2 report end. (ELAB-965)
+Information: Building the design 'register_mem' instantiated from design 'top_cpu' with
+        the parameters "WIDTH=8". (HDL-193)
+
+Inferred memory devices in process in routine 'register_mem_WIDTH8' in file
+         ../../../rtl/Memory.sv'.
+====================================================================================
+|     Register Name     |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+====================================================================================
+| register_memories_reg | Flip-flop |  128  |  Y  | N  | None  | None  | N  |  15  |
+====================================================================================
+Statistics for MUX_OPs
+============================================================
+|    block name/line     | Inputs | Outputs | # sel inputs |
+============================================================
+| register_mem_WIDTH8/23 |   8    |   16    |      3       |
+============================================================
+Presto compilation completed successfully. (register_mem_WIDTH8)
+Module: register_mem_WIDTH8, Ports: 43, Input: 27, Output: 16, Inout: 0
+Module: register_mem_WIDTH8, Registers: 128, Async set/reset: 0, Sync set/reset: 0
+Information: Module register_mem_WIDTH8 report end. (ELAB-965)
+1
+current_design $DESIGN_NAME
+Current design is 'top_cpu'.
+{top_cpu}
+# Vincula as instâncias às células do PDK
+link
+
+  Linking design 'top_cpu'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (10 designs)              /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/blocks/CPU/tools/dc_nxt/run/top_cpu.db, etc
+  saed32lvt_ss0p75v125c (library) /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32lvt_ss0p75v125c.db
+  saed32hvt_ss0p75v125c (library) /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32hvt_ss0p75v125c.db
+
+1
+# Verifica se há referências não resolvidas ou múltiplos drivers
+check_design -unresolved
+Error: unknown option '-unresolved' (CMD-010)
+################################################################################
+## 4. Aplicação de Constraints (Temporais e Físicas)
+################################################################################
+puts "--- \[DC_NXT\] 4. Aplicando Constraints ---"
+--- [DC_NXT] 4. Aplicando Constraints ---
+set SDC_FILE "${CONSTRAINTS_DIR}/constraints.sdc"
+../../../constraints/constraints.sdc
+if {[file exists $SDC_FILE]} {
+    source -echo -verbose $SDC_FILE
+    puts "INFO: Constraints aplicadas a partir de $SDC_FILE"
+} else {
+    puts "AVISO: Arquivo $SDC_FILE não encontrado. Síntese ocorrerá sem constraints de timing."
+}
+AVISO: Arquivo ../../../constraints/constraints.sdc n�o encontrado. S�ntese ocorrer� sem constraints de timing.
+################################################################################
+## 5. Síntese Lógica e Otimização
+################################################################################
+puts "--- \[DC_NXT\] 5. Iniciando Compile Ultra ---"
+--- [DC_NXT] 5. Iniciando Compile Ultra ---
+# Síntese agressiva considerando os fios virtuais (topographical)
+compile_ultra
+Loading db file '/tools/synopsys/designcompiler/W-2024.09-SP5-4/libraries/syn/dw_foundation.sldb'
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Performing leakage power optimization. (PWR-850)
+CPU Load: 2%, Ram Free: 71 GB, Swap Free: 0 GB, Work Disk Free: 417 GB, Tmp Disk Free: 3 GB
+Analyzing: "/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32lvt_ss0p75v125c.db"
+Analyzing: "/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32hvt_ss0p75v125c.db"
+Library analysis succeeded.
+Information: linking reference library : /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/CLIBs/saed32_lvt.ndm. (PSYN-878)
+Information: linking reference library : /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/CLIBs/saed32_hvt.ndm. (PSYN-878)
+Warning: Default routing directions were assigned to all the layers. (DCT-306)
+
+  Linking design 'top_cpu'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (10 designs)              /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/blocks/CPU/tools/dc_nxt/run/top_cpu.db, etc
+  saed32lvt_ss0p75v125c (library) /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32lvt_ss0p75v125c.db
+  saed32hvt_ss0p75v125c (library) /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32hvt_ss0p75v125c.db
+  dw_foundation.sldb (library) /tools/synopsys/designcompiler/W-2024.09-SP5-4/libraries/syn/dw_foundation.sldb
+
+Information: No preferred routing direction found for design layer M1. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M2. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M3. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M4. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M5. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M6. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M7. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M8. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M9. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer MRDL. Using reference direction V. (DCT-035)
+
+TLU+ File = /home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/tech/saed32nm_1p9m_Cmax.tluplus
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+[ Passed! ]
+----------------- Check Ends ------------------
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | W-2024.09-DWBB_202409.5 |     *     |
+| Licensed DW Building Blocks        | W-2024.09-DWBB_202409.5 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler NXT Topographical                                                 |
+| Command Line | compile_ultra                                                                     |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 371                                    |
+| Number of User Hierarchies                              | 11                                     |
+| Sequential Cell Count                                   | 171                                    |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 1                                      |
+| Number of VT Class                                      | 2                                      |
+| Number of Voltage Areas                                 | 0                                      |
+| Number of Clocks                                        | 0                                      |
+| Number of Dont Touch Cells                              | 69                                     |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 12 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Uniquified 2 instances of design 'mux4_WIDTH8'. (OPT-1056)
+Information: Uniquified 2 instances of design 'reg_stage_WIDTH8'. (OPT-1056)
+  Simplifying Design 'top_cpu'
+
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer M1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer M1 : 2e-06 2e-06 (RCEX-011)
+Information: Library Derived Cap for layer M2 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer M2 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M3 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M3 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M4 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M4 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M5 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M5 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M6 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M6 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M7 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M7 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M8 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M8 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M9 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M9 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer MRDL : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer MRDL : 1.8e-07 1.8e-07 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Horizontal Res : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Vertical Res : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 4.6e-07 4.6e-07 (RCEX-011)
+Loaded alib file './alib-52/saed32lvt_ss0p75v125c.db.alib' (placeholder)
+Loaded alib file './alib-52/saed32hvt_ss0p75v125c.db.alib'
+Module: DW01_NAND2, Ports: 3, Input: 2, Output: 1, Inout: 0
+Module: DW01_NAND2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_NAND2'
+Information: Ungrouping hierarchy mux_a before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy reg_a before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy reg_cmd_in before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy core_alu before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cu before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy mux2_inst before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy reg_out before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy reg_valid_reg before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy reg_memory_inst before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy mux_b before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy reg_b before Pass 1 (OPT-776)
+Information: Ungrouping 11 of 12 hierarchies before Pass 1 (OPT-775)
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'top_cpu'
+ Implement Synthetic for 'top_cpu'.
+Module: DW_div_uns_a_width8_b_width8, Ports: 33, Input: 16, Output: 17, Inout: 0
+Module: DW_div_uns_a_width8_b_width8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW_div_a_width8_b_width8_tc_mode0_rem_mode1, Ports: 33, Input: 16, Output: 17, Inout: 0
+Module: DW_div_a_width8_b_width8_tc_mode0_rem_mode1, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Processing 'top_cpu_DW_div_uns_J1_0'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: The library cell 'PMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: Added key list 'DesignWare' to design 'top_cpu'. (DDB-72)
+Information: There is no timing violation in design top_cpu. Delay-based auto_ungroup will not be performed. (OPT-780)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 0.00%, saed32cell_lvt 0.00%
+
+  Beginning Global Optimizations
+  ------------------------------
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 0.00%, saed32cell_lvt 0.00%
+
+  Beginning Delay Optimization
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+    0:00:06    3448.0      0.00       0.0     712.7                           26127070.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 0.00%, saed32cell_lvt 0.00%
+Loading db file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32lvt_ss0p75v125c.db'
+Loading db file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32hvt_ss0p75v125c.db'
+  Loading design 'top_cpu'
+Information: The library cell 'PMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer M1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer M1 : 2e-06 2e-06 (RCEX-011)
+Information: Library Derived Cap for layer M2 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer M2 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M3 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M3 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M4 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M4 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M5 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M5 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M6 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M6 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M7 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M7 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M8 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M8 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M9 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M9 : 1.7e-06 1.7e-06 (RCEX-011)
+Information: Library Derived Cap for layer MRDL : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer MRDL : 1.8e-07 1.8e-07 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Horizontal Res : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Vertical Res : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 4.6e-07 4.6e-07 (RCEX-011)
+
+Running Main Compile placer.
+Placing standard cells from scratch.
+...33%...67%...100% done.
+Running Main Compile placer - done.
+
+
+ Collecting Buffer Trees ... Found 126
+
+ Processing Buffer Trees ... 
+
+    [13]  10% ...
+    [26]  20% ...
+    [39]  30% ...
+    [52]  40% ...
+    [65]  50% ...
+    [78]  60% ...
+    [91]  70% ...
+    [104]  80% ...
+    [117]  90% ...
+    [126] 100% Done ...
+
+
+Information: Automatic high-fanout synthesis deletes 36 cells. (HFS-802)
+Information: Automatic high-fanout synthesis adds 38 new cells. (PSYN-864)
+
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+
+  Beginning Timing Optimizations
+  ------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:08    3527.0      0.00       0.0    1651.3                           26366970.0000
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+    0:00:08    3527.0      0.00       0.0    1651.3                           26366970.0000
+    0:00:08    3424.1      0.00       0.0    1690.8                           25920674.0000
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_capacitance)
+  ------------------------------------
+    0:00:08    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:08    3574.0      0.00       0.0       0.0                           27931530.0000
+Info-lpmode: computing default table with library = lib9
+    0:00:08    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:08    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:08    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:08    3574.0      0.00       0.0       0.0                           27931530.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+  Beginning Delay Optimization HSVT Pass
+  --------------------------------------
+    0:00:09    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:09    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:09    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:09    3574.0      0.00       0.0       0.0                           27931530.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3574.0      0.00       0.0       0.0                           27931530.0000
+    0:00:10    3544.0      0.00       0.0       2.9                           27281036.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+
+  Beginning High Effort Optimization Phase
+  ----------------------------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+
+  Beginning Timing Optimization
+  -----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:10    3544.0      0.00       0.0       2.9                           27281036.0000
+    0:00:10    3544.0      0.00       0.0       2.9                           27281036.0000
+    0:00:10    3544.0      0.00       0.0       2.9                           27281036.0000
+    0:00:10    3544.0      0.00       0.0       2.9                           27281036.0000
+    0:00:10    3544.0      0.00       0.0       2.9                           27281036.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+
+  High Effort Optimization Phase Complete
+  ---------------------------------------
+
+Skipping remaining steps due to timing met. Go to finish
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+Loading db file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32lvt_ss0p75v125c.db'
+Loading db file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/ref/DBs/saed32hvt_ss0p75v125c.db'
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: There is no defined clock in the design. (PWR-80)
+CPU Load: 4%, Ram Free: 71 GB, Swap Free: 0 GB, Work Disk Free: 417 GB, Tmp Disk Free: 3 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+################################################################################
+## 6. Extração de Relatórios
+################################################################################
+puts "--- \[DC_NXT\] 6. Gerando Relatórios ---"
+--- [DC_NXT] 6. Gerando Relat�rios ---
+report_area -hierarchy   > ${_REPORTS_PATH}/${DESIGN_NAME}_area.rpt
+report_timing            > ${_REPORTS_PATH}/${DESIGN_NAME}_timing.rpt
+report_power             > ${_REPORTS_PATH}/${DESIGN_NAME}_power.rpt
+report_qor               > ${_REPORTS_PATH}/${DESIGN_NAME}_qor.rpt
+################################################################################
+## 7. Exportação de Artefatos Finais (Para PnR / Innovus / ICC2)
+################################################################################
+puts "--- \[DC_NXT\] 7. Exportando Arquivos Finais ---"
+--- [DC_NXT] 7. Exportando Arquivos Finais ---
+# Limpa a nomenclatura das instâncias e redes para o fluxo de Backend
+change_names -rules verilog -hierarchy
+1
+# Netlist final mapeada (Gate-level)
+write -format verilog -hierarchy -output ${_OUTPUTS_PATH}/${DESIGN_NAME}_mapped.v
+Writing verilog file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/blocks/CPU/tools/dc_nxt/outputs/top_cpu_mapped.v'.
+1
+# Constraints atualizadas pós-síntese
+write_sdc -nosplit ${_OUTPUTS_PATH}/${DESIGN_NAME}_final.sdc
+1
+# Atrasos anotados (Standard Delay Format)
+write_sdf ${_OUTPUTS_PATH}/${DESIGN_NAME}_delays.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/inf01185/joao.bedin/ci_expert/ci_expert_proj_example/PROJECT_ENVIROMENT/module_x_pdk_y/blocks/CPU/tools/dc_nxt/outputs/top_cpu_delays.sdf'. (WT-3)
+1
+# Fecha a gravação do arquivo Formality
+set_svf -off
+1
+puts "--- \[DC_NXT\] SÍNTESE CONCLUÍDA COM SUCESSO ---"
+--- [DC_NXT] S�NTESE CONCLU�DA COM SUCESSO ---
+exit
+
+Memory usage for this session 635 Mbytes.
+Memory usage for this session including child processes 635 Mbytes.
+CPU usage for this session 98 seconds ( 0.03 hours ).
+Elapsed time for this session 225 seconds ( 0.06 hours ).
+
+Thank you...
+
